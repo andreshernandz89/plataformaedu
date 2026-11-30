@@ -136,7 +136,7 @@ main { width: min(1500px, 100%); margin: 0 auto; padding: 12px; }
 .date-group h2 span { order: 2; min-width: 24px; padding: 2px 6px; border-radius: 10px; color: var(--dim); background: var(--surface); text-align: center; font-size: 11px; }
 .rows { display: flex; flex-direction: column; gap: 7px; }
 
-.stop-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "truck load" "st appointment" "time time" "miles miles" "place place" "note note"; gap: 6px 12px; padding: 9px; border: 1px solid var(--border); border-left: 4px solid transparent; background: var(--surface-strong); box-shadow: 0 2px 8px rgba(16,38,59,.05); }
+.stop-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "truck load" "appointment appointment" "time time" "miles miles" "place place" "note note"; gap: 6px 12px; padding: 9px; border: 1px solid var(--border); border-left: 4px solid transparent; background: var(--surface-strong); box-shadow: 0 2px 8px rgba(16,38,59,.05); }
 .stop-row.late { border-left-color: var(--danger); }
 .stop-row.soon { border-left-color: var(--amber); }
 
@@ -147,6 +147,8 @@ main { width: min(1500px, 100%); margin: 0 auto; padding: 12px; }
 .truck-number { padding: 0; border: 0; border-bottom: 1px dotted var(--dim); color: var(--text); background: transparent; cursor: help; font-family: Bahnschrift, "Arial Narrow", sans-serif; font-size: 22px; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
 .truck-number:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .trailer-tag { color: var(--dim); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.trailer-type { color: var(--dim); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.trailer-type.reefer { color: #3d8bfd; }
 .crew-tooltip { position: absolute; left: 0; top: calc(100% + 8px); z-index: 40; width: max-content; max-width: min(290px, calc(100vw - 48px)); padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(-3px); border: 1px solid rgba(255,255,255,.14); border-radius: 5px; color: #eef5f8; background: #0b1c2b; box-shadow: 0 10px 24px rgba(4,15,24,.28); font-size: 12px; line-height: 1.45; transition: opacity .12s ease, transform .12s ease, visibility .12s; }
 .crew-anchor:hover .crew-tooltip, .crew-anchor:focus-within .crew-tooltip, .crew-anchor.force .crew-tooltip { visibility: visible; opacity: 1; transform: translateY(0); }
 .crew-role { color: #9fb8c6; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
@@ -176,8 +178,6 @@ a.next-load { font-size: 12px; font-weight: 700; }
 .load-route { font-size: 10px; font-weight: 700; letter-spacing: .5px; color: var(--dim); white-space: nowrap; }
 .external-mark { margin-left: 3px; font-family: system-ui, sans-serif; font-size: 11px; }
 
-.st-cell { grid-area: st; display: flex; align-items: center; }
-.st-code { font-family: Bahnschrift, "Arial Narrow", sans-serif; font-size: 15px; font-weight: 800; letter-spacing: .02em; color: var(--text); }
 
 .appointment-cell { grid-area: appointment; min-width: 0; display: flex; align-items: baseline; gap: 5px; color: var(--dim); justify-content: flex-end; }
 .appointment-cell strong { color: var(--text); font-family: Bahnschrift, "Arial Narrow", sans-serif; font-size: 12px; }
@@ -275,13 +275,12 @@ a.next-load { font-size: 12px; font-weight: 700; }
 }
 
 @media (min-width: 1100px) {
-  .desktop-head { display: grid; grid-template-columns: 100px minmax(140px,.95fr) 56px 140px minmax(150px,1.05fr) 100px minmax(190px,1.35fr) 150px; gap: 14px; padding: 9px 14px; color: var(--dim); border-bottom: 2px solid var(--navy); font-family: Bahnschrift, "Arial Narrow", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-  .stop-row { grid-template-columns: 100px minmax(140px,.95fr) 56px 140px minmax(150px,1.05fr) 100px minmax(190px,1.35fr) 150px; grid-template-areas: "truck load st appointment note miles place time"; gap: 12px; align-items: center; min-height: 54px; padding: 5px 14px; box-shadow: none; }
+  .desktop-head { display: grid; grid-template-columns: 100px minmax(140px,.95fr) 140px minmax(150px,1.05fr) 100px minmax(190px,1.35fr) 150px; gap: 14px; padding: 9px 14px; color: var(--dim); border-bottom: 2px solid var(--navy); font-family: Bahnschrift, "Arial Narrow", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .stop-row { grid-template-columns: 100px minmax(140px,.95fr) 140px minmax(150px,1.05fr) 100px minmax(190px,1.35fr) 150px; grid-template-areas: "truck load appointment note miles place time"; gap: 12px; align-items: center; min-height: 54px; padding: 5px 14px; box-shadow: none; }
   .truck-number { font-size: 21px; }
   .truck-cell { align-items: flex-start; flex-direction: column; gap: 2px; }
   .load-cell { align-items: flex-start; text-align: left; }
   .load-cell > span:last-child { white-space: normal; }
-  .st-code { font-size: 15px; }
   .appointment-cell { flex-direction: column; align-items: flex-start; gap: 0; justify-content: center; }
   .time-cell { flex-direction: column; align-items: flex-start; gap: 2px; }
   .eta-value { font-size: 13px; }
@@ -978,10 +977,11 @@ function rowHtml(s, nowMs){
   const actionsHtml = (mailHtml || s.lcDoc) ? '<div class="row-actions">'+mailHtml+lcDocHtml(s)+'</div>' : '';
   return '<article class="stop-row '+urgencyClass(s.appt,nowMs)+(gpsInfo.atStop?" gps-at-stop":"")+'">'+
     '<div class="truck-cell"><span class="truck-id"><span class="truck-line">'+crewTooltipHtml(s)+
-      (trailer?'<span class="trailer-tag">'+esc(trailer)+'</span>':"")+'</span>'+
+      (trailer?'<span class="trailer-tag">'+esc(trailer)+'</span>':"")+
+      (s.trailerType?'<span class="trailer-type'+(String(s.trailerType).toLowerCase()==='reefer'?' reefer':'')+'">'+esc(s.trailerType)+'</span>':"")+'</span>'+
       gpsMarkHtml(s,nowMs)+'</span><span class="type-mark '+truckTypeWord(s)+'">'+typeLabel(s)+'</span></div>'+
     '<div class="load-cell"><span class="load-line">'+loadHtml+routeHtml+'</span>'+nextLoadHtml(s)+'<span>'+esc(brokerRefLine(s))+'</span>'+actionsHtml+'</div>'+
-    '<div class="st-cell"><span class="mobile-label">ST&nbsp;</span><span class="st-code">'+esc(s.st||"—")+'</span></div>'+
+
     '<div class="appointment-cell"><span class="mobile-label">Appointment</span><strong>'+esc(fmtAppt(new Date(s.appt)))+'</strong></div>'+
     '<div class="time-cell'+(late?" late":"")+'">'+(arrivalState(s)==="onsite"?hosLineHtml(s):'<span class="mobile-label">ETA</span><span class="eta-label">'+etaTooltipHtml(s)+'</span>')+'</div>'+
     '<div class="miles-cell"><span class="mobile-label">Miles</span><span class="miles-wrap"><strong>'+(s.miles==null?"—":esc(fmtNum(s.miles)))+'</strong>'+
@@ -994,7 +994,7 @@ function headHtml(){
   const ms=state.milesSort;
   const milesHead='<span class="sort-head" data-sort="miles" title="Sort by miles">Miles'+(ms?' <span class="arr">'+(ms==="asc"?"\u25B2":"\u25BC")+'</span>':"")+'</span>';
   return '<div class="desktop-head"><span>Truck</span><span>Load #</span>'+
-    '<span>ST</span><span>Appt</span><span>Notes</span>'+milesHead+'<span>Next stop</span><span>ETA</span></div>';
+    '<span>Appt</span><span>Notes</span>'+milesHead+'<span>Next stop</span><span>ETA</span></div>';
 }
 function dateGroupsHtml(rows, nowMs){
   if(state.milesSort){
