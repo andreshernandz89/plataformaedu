@@ -1363,6 +1363,16 @@ function findDisplayStop(id){
   }
   return null;
 }
+const US_STATE_ABBR={"alabama":"AL","alaska":"AK","arizona":"AZ","arkansas":"AR","california":"CA","colorado":"CO","connecticut":"CT","delaware":"DE","district of columbia":"DC","florida":"FL","georgia":"GA","hawaii":"HI","idaho":"ID","illinois":"IL","indiana":"IN","iowa":"IA","kansas":"KS","kentucky":"KY","louisiana":"LA","maine":"ME","maryland":"MD","massachusetts":"MA","michigan":"MI","minnesota":"MN","mississippi":"MS","missouri":"MO","montana":"MT","nebraska":"NE","nevada":"NV","new hampshire":"NH","new jersey":"NJ","new mexico":"NM","new york":"NY","north carolina":"NC","north dakota":"ND","ohio":"OH","oklahoma":"OK","oregon":"OR","pennsylvania":"PA","rhode island":"RI","south carolina":"SC","south dakota":"SD","tennessee":"TN","texas":"TX","utah":"UT","vermont":"VT","virginia":"VA","washington":"WA","west virginia":"WV","wisconsin":"WI","wyoming":"WY","puerto rico":"PR","guam":"GU","u.s. virgin islands":"VI","virgin islands":"VI","american samoa":"AS","northern mariana islands":"MP"};
+function abbrState(raw, iso){
+  const iv=String(iso||"").trim().toUpperCase();
+  if(/^US-[A-Z]{2}$/.test(iv)) return iv.slice(3);
+  const v=String(raw||"").trim();
+  if(!v) return "";
+  if(/^[A-Za-z]{2}$/.test(v)) return v.toUpperCase();
+  const m=/^US-([A-Za-z]{2})$/i.exec(v); if(m) return m[1].toUpperCase();
+  return US_STATE_ABBR[v.toLowerCase()]||v;
+}
 const cityCache=new Map();
 async function resolveCity(s){
   const c=truckCoords(s);
@@ -1375,7 +1385,7 @@ async function resolveCity(s){
     if(r.ok){
       const j=await r.json(), a=(j&&j.address)||{};
       const city=a.city||a.town||a.village||a.county||"";
-      const st=a.state_code||a.state||"";
+      const st=abbrState(a.state_code||a.state||"", a["ISO3166-2-lvl4"]);
       if(city) out=st?city+", "+st:city;
     }
   }catch(e){}
