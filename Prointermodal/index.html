@@ -1288,9 +1288,9 @@ let knownLateIds=null;
 let lateAudioCtx=null;
 function paintLateAlertToggle(){
   const b=$("latealert-toggle"); if(!b) return;
-  if(lateAlertMode==="sound"){ b.innerHTML="&#128276; Late alerts"; b.setAttribute("aria-pressed","true"); }
-  else if(lateAlertMode==="visual"){ b.innerHTML="&#128276; Late alerts · silent"; b.setAttribute("aria-pressed","true"); }
-  else { b.innerHTML="&#128277; Late alerts off"; b.setAttribute("aria-pressed","false"); }
+  if(lateAlertMode==="sound"){ b.innerHTML="&#128276;"; b.setAttribute("aria-pressed","true"); b.style.opacity=""; b.title="Late alerts: sound on. Click to cycle: sound, visual only, off."; b.setAttribute("aria-label","Late alerts: sound on"); }
+  else if(lateAlertMode==="visual"){ b.innerHTML="&#128276;"; b.setAttribute("aria-pressed","true"); b.style.opacity=".65"; b.title="Late alerts: visual only (silent). Click to cycle: sound, visual only, off."; b.setAttribute("aria-label","Late alerts: visual only"); }
+  else { b.innerHTML="&#128277;"; b.setAttribute("aria-pressed","false"); b.style.opacity=""; b.title="Late alerts: off. Click to cycle: sound, visual only, off."; b.setAttribute("aria-label","Late alerts: off"); }
 }
 function playLateBeep(){
   try{
