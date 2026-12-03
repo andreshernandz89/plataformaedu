@@ -83,6 +83,10 @@ main { width: min(1500px, 100%); margin: 0 auto; padding: 12px; }
 .pod-toggle.active { color: white; border-color: var(--blue); background: var(--blue); }
 .clear-toggle { padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; color: var(--dim); background: transparent; font-size: 12px; font-weight: 700; cursor: pointer; }
 .clear-toggle:hover { color: var(--text); border-color: var(--dim); }
+.signal-bar .clear-toggle { min-height: 34px; padding: 6px 11px; color: #eaf2f6; border-color: rgba(255,255,255,.26); }
+.signal-bar .clear-toggle:hover { color: #fff; border-color: rgba(255,255,255,.55); }
+:root[data-theme="dark"] .signal-bar .clear-toggle { color: var(--text); border-color: var(--border); }
+:root[data-theme="dark"] .signal-bar .clear-toggle:hover { color: var(--text); border-color: var(--dim); }
 .xl-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 24px; padding: 0; vertical-align: middle; }
 .xl-btn svg { display: block; }
 .xl-anchor { position: relative; display: inline-flex; }
@@ -339,9 +343,10 @@ a.next-load { font-size: 12px; font-weight: 700; }
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
     </button>
+    <button class="clear-toggle" id="latealert-toggle" type="button" aria-pressed="true" title="Alert on this page when a truck's ETA turns late. Click to cycle: sound, visual only, off.">&#128276; Late alerts</button>
     <span class="updated-chip" id="updated-chip" hidden>SOS <span id="updated-text"></span></span>
     <span class="updated-chip" id="gps-chip" hidden>GPS <span id="gps-text"></span></span>
-    <span class="notes-chip" id="notes-chip"><span class="nd"></span><span id="notes-text">Notes · connecting</span></span>
+    <span class="notes-chip" id="notes-chip"><span class="nd"></span><span id="notes-text">Notes</span></span>
   </header>
   <div id="late-toasts" class="late-toasts" aria-live="polite"></div>
 
@@ -362,7 +367,6 @@ a.next-load { font-size: 12px; font-weight: 700; }
           <button class="late-toggle" id="late-toggle" aria-pressed="false"><span id="c-late">0</span> late ETA</button>
           <button class="gps-toggle" id="gps-toggle" aria-pressed="false" title="Trucks whose GPS is already at the stop but SOS arrival is not signed yet"><span id="c-gps-at-stop">0</span> at stop · SOS pending</button>
           <button class="pod-toggle" id="pod-toggle" aria-pressed="false" title="Loads where the truck is ON SITE at the last stop (delivery)"><span id="c-pod">0</span> pending POD</button>
-          <button class="clear-toggle" id="latealert-toggle" type="button" aria-pressed="true" title="Alert on this page when a truck's ETA turns late. Click to cycle: sound, visual only, off.">&#128276; Late alerts</button>
           <button class="clear-toggle" id="clear-filters" type="button">Clear filters</button>
           
           <button class="clear-toggle fax-open-btn" id="fax-open" type="button" title="Send a fax from afterhoursmgr@prointermodal.com"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="vertical-align:-2px;margin-right:4px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>Fax</button>
@@ -496,7 +500,7 @@ let EDITING = null;
 function paintNotesChip(){
   const chip = $("notes-chip"), online = notesRefHolder.online;
   chip.classList.toggle("live", online);
-  $("notes-text").textContent = online ? "Notes · live" : "Notes · offline";
+  $("notes-text").textContent = "Notes";
 }
 function normStop(s){
   if(!s.id) s.id=String(s.t||"d").toLowerCase()+":"+(s.load||"")+":"+(s.truck||"");
