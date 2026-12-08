@@ -178,6 +178,7 @@ a.gps-mark.on:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 a.load-number { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a.load-number:hover, a.load-number:focus-visible { color: var(--navy); }
 a.next-load { font-size: 12px; font-weight: 700; }
+.prev-pending { display: inline-block; font-size: 11px; font-weight: 700; color: #92600a; background: #fdf0d3; border: 1px solid #ecd28f; border-radius: 999px; padding: 1px 8px; white-space: nowrap; text-decoration: none; }
 .load-line { display: inline-flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
 .load-route { font-size: 10px; font-weight: 700; letter-spacing: .5px; color: var(--dim); white-space: nowrap; }
 .external-mark { margin-left: 3px; font-family: system-ui, sans-serif; font-size: 11px; }
@@ -851,6 +852,18 @@ function nextLoadHtml(s){
   return '<span class="load-line"><a class="load-number next-load" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Open SOS next load '+esc(load)+'">'+esc(label)+'<span aria-hidden="true" class="external-mark">↗</span></a>'+pdfHtml+rtHtml+'</span>';
 }
 
+function prevPendingHtml(s){
+  const pp=(s.prevPending&&typeof s.prevPending==="object")?s.prevPending:null;
+  if(!pp) return "";
+  const load=(pp.load==null?"":String(pp.load)).trim();
+  if(!load) return "";
+  const id=(pp.sosId==null?"":String(pp.sosId)).trim();
+  const label="⏳ #"+load+" pending paperwork";
+  if(!id) return '<span class="load-line"><span class="prev-pending" title="Previous load pending paperwork (departure not signed yet)">'+esc(label)+'</span></span>';
+  const href="https://pro-intermodal.sostruckingsoftware.com/app/long-loads-edit?id="+encodeURIComponent(id);
+  return '<span class="load-line"><a class="prev-pending" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" title="Previous load pending paperwork (departure not signed yet)" aria-label="Open SOS previous load '+esc(load)+'">'+esc(label)+'</a></span>';
+}
+
 /* ===== tooltips ===== */
 function crewTooltipHtml(s){
   const safeId = "c-"+String(s.id).replace(/[^a-zA-Z0-9_-]/g,"-");
@@ -985,7 +998,7 @@ function rowHtml(s, nowMs){
       (trailer?'<span class="trailer-tag">'+esc(trailer)+'</span>':"")+
       (s.trailerType?'<span class="trailer-type'+(String(s.trailerType).toLowerCase()==='reefer'?' reefer':'')+'">'+esc(s.trailerType)+'</span>':"")+'</span>'+
       gpsMarkHtml(s,nowMs)+'</span><span class="type-mark '+truckTypeWord(s)+'">'+typeLabel(s)+'</span></div>'+
-    '<div class="load-cell"><span class="load-line">'+loadHtml+routeHtml+'</span>'+nextLoadHtml(s)+'<span>'+esc(brokerRefLine(s))+'</span>'+actionsHtml+'</div>'+
+    '<div class="load-cell"><span class="load-line">'+loadHtml+routeHtml+'</span>'+nextLoadHtml(s)+prevPendingHtml(s)+'<span>'+esc(brokerRefLine(s))+'</span>'+actionsHtml+'</div>'+
 
     '<div class="appointment-cell"><span class="mobile-label">Appointment</span><strong>'+esc(fmtAppt(new Date(s.appt)))+'</strong></div>'+
     '<div class="time-cell'+(late?" late":"")+'">'+(arrivalState(s)==="onsite"?hosLineHtml(s):'<span class="mobile-label">ETA</span><span class="eta-label">'+etaTooltipHtml(s)+'</span>')+'</div>'+
