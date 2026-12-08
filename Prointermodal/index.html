@@ -998,7 +998,7 @@ function rowHtml(s, nowMs){
       (trailer?'<span class="trailer-tag">'+esc(trailer)+'</span>':"")+
       (s.trailerType?'<span class="trailer-type'+(String(s.trailerType).toLowerCase()==='reefer'?' reefer':'')+'">'+esc(s.trailerType)+'</span>':"")+'</span>'+
       gpsMarkHtml(s,nowMs)+'</span><span class="type-mark '+truckTypeWord(s)+'">'+typeLabel(s)+'</span></div>'+
-    '<div class="load-cell"><span class="load-line">'+loadHtml+routeHtml+'</span>'+nextLoadHtml(s)+prevPendingHtml(s)+'<span>'+esc(brokerRefLine(s))+'</span>'+actionsHtml+'</div>'+
+    '<div class="load-cell"><span class="load-line">'+loadHtml+routeHtml+'</span>'+nextLoadHtml(s)+'<span>'+esc(brokerRefLine(s))+'</span>'+actionsHtml+prevPendingHtml(s)+'</div>'+
 
     '<div class="appointment-cell"><span class="mobile-label">Appointment</span><strong>'+esc(fmtAppt(new Date(s.appt)))+'</strong></div>'+
     '<div class="time-cell'+(late?" late":"")+'">'+(arrivalState(s)==="onsite"?hosLineHtml(s):'<span class="mobile-label">ETA</span><span class="eta-label">'+etaTooltipHtml(s)+'</span>')+'</div>'+
